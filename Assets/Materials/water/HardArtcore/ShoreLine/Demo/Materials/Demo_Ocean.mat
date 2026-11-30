@@ -52,10 +52,10 @@ Material:
     - _CausticsStrength: 1
     - _CausticsTiling: 0.5
     - _DepthDistance: 5
-    - _EdgeFade: 0.1
+    - _EdgeFade: 1.74
     - _FoamSpeed: 0.05
     - _FoamTiling: 0.4
-    - _HorizonPower: 4
+    - _HorizonPower: 10
     - _IntersectionFoamEnabled: 1
     - _IntersectionFoamSoftness: 0.1
     - _IntersectionFoamWidth: 0.4
@@ -81,8 +81,8 @@ Material:
     - _WaveDampingDepth: 2
     - _WaveDampingEnabled: 1
     - _WaveFadeEnd: 55
-    - _WaveFadeStart: 35
-    - _WaveSpeed: 1
+    - _WaveFadeStart: 62.3
+    - _WaveSpeed: 3
     - _WavesEnabled: 1
     m_Colors:
     - _DeepColor: {r: 0, g: 0, b: 0, a: 0.95}
