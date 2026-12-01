@@ -1,5 +1,7 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 
 public class PlayerMotor : MonoBehaviour
 {
@@ -15,13 +17,22 @@ public class PlayerMotor : MonoBehaviour
     public float jumpHeight = 1.5f;
     public float crouchTimer = 0.3f;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    [Header("Crouch Vignette")]
+    public Volume postProcessVolume;
+    public float crouchedVignetteIntensity = 0.45f;
+    public float vignetteSpeed = 8f;
+    private Vignette vignette;
+
     void Start()
     {
         controller = GetComponent<CharacterController>();
+        //for crouch vignette effect
+        if (postProcessVolume != null)
+        {
+            postProcessVolume.profile.TryGet(out vignette);
+        }
     }
 
-    // Update is called once per frame
     void Update()
     {
         isGrounded = controller.isGrounded;
@@ -32,7 +43,7 @@ public class PlayerMotor : MonoBehaviour
             p *= p;
             if (crouching)
             {
-                controller.height = Mathf.Lerp(controller.height, 1, p);
+                controller.height = Mathf.Lerp(controller.height, 0.5f, p);
             }
             else
             {
@@ -43,6 +54,12 @@ public class PlayerMotor : MonoBehaviour
                 lerpCrouch = false;
                 crouchTimer = 0f;
             }
+        }
+
+        if (vignette != null)
+        {
+            float targetIntensity = crouching ? crouchedVignetteIntensity : 0f;
+            vignette.intensity.value = Mathf.Lerp(vignette.intensity.value, targetIntensity, Time.deltaTime * vignetteSpeed);
         }
     }
 
@@ -84,9 +101,17 @@ public class PlayerMotor : MonoBehaviour
         lerpCrouch = true;
     }
 
-    public void SetSprint(bool value)
+        public void SetSprint(bool value)
     {
         sprinting = value;
+
+        if (sprinting && crouching)
+        {
+            crouching = false;
+            crouchTimer = 0f;
+            lerpCrouch = true;
+        }
     }
+
 
 }
