@@ -49,6 +49,8 @@ GameObject:
   - component: {fileID: 1154573929112788774}
   - component: {fileID: 1814809331246057920}
   - component: {fileID: 2264688508552750656}
+  - component: {fileID: 5958862319612910177}
+  - component: {fileID: 5251032659311202941}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -182,8 +184,11 @@ MonoBehaviour:
   walkSpeed: 4
   sprintSpeed: 10
   gravity: -20
-  jumpHeight: 1.5
+  jumpHeight: 1
   crouchTimer: 0.3
+  postProcessVolume: {fileID: 0}
+  crouchedVignetteIntensity: 0.3
+  vignetteSpeed: 5
 --- !u!114 &1154573929112788774
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -239,6 +244,36 @@ MonoBehaviour:
   clickSound: {fileID: 8300000, guid: 7cd3d90b03601a54d8f4ed5cf12c72da, type: 3}
   hasFlashlight: 1
   lowerTime: 0.25
+--- !u!114 &5958862319612910177
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 637633810684886363}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f26d70617523d204398734af013c9f91, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerSanity
+  maxSanity: 100
+  currentSanity: 0
+  restorePerSecond: 5
+  restoreDelay: 1
+--- !u!114 &5251032659311202941
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 637633810684886363}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3486545958118fd409f5541c4cd76e70, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SanityEffects
+  sanity: {fileID: 5958862319612910177}
+  volume: {fileID: 0}
 --- !u!1 &943019666303747089
 GameObject:
   m_ObjectHideFlags: 0

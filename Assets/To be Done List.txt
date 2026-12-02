@@ -1,0 +1,7 @@
+footstep sfx adjusted for the 3 movement sounds.
+make monsters listen for footsteps
+blockout structure 1
+add the rune_disk_alter 
+Pause Menu
+Death Screen
+Save System
