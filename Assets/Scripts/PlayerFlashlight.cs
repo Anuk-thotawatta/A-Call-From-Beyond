@@ -24,6 +24,8 @@ public class PlayerFlashlight : MonoBehaviour
 
     void Start()
     {
+        // GameState is the single source of truth for what the player owns
+        hasFlashlight = GameState.Instance != null && GameState.Instance.Has(ItemId.Flashlight);
         SetOnInstant(false);
     }
 

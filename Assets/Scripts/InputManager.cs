@@ -9,6 +9,7 @@ public class NewMonoBehaviourScript : MonoBehaviour
     private PlayerLook look;
     private PlayerThrow thrower;
     private PlayerFlashlight flashlightControl;
+    private PlayerInteractor interactor;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
@@ -18,7 +19,7 @@ public class NewMonoBehaviourScript : MonoBehaviour
         motor = GetComponent<PlayerMotor>();
         onFoot.Jump.performed += ctx => motor.Jump(); //ctx-> callback context
         look = GetComponent<PlayerLook>();
-        
+
         //crouch
         onFoot.Crouch.performed += ctx => motor.Crouch();
         onFoot.Sprint.performed += ctx => motor.SetSprint(true);
@@ -28,10 +29,14 @@ public class NewMonoBehaviourScript : MonoBehaviour
         thrower = GetComponent<PlayerThrow>();
         onFoot.Throw.started += ctx => thrower.BeginAim();
         onFoot.Throw.canceled += ctx => thrower.Release();
-        
+
         //flashlight
         flashlightControl = GetComponent<PlayerFlashlight>();
         onFoot.FlashLight.performed += ctx => flashlightControl.Toggle();
+
+        //interact
+        interactor = GetComponent<PlayerInteractor>();
+        onFoot.Interact.performed += ctx => interactor.TryInteract();
     }
 
     // Update is called once per frame

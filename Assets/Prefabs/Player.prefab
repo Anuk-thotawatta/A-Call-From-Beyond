@@ -50,7 +50,7 @@ GameObject:
   - component: {fileID: 1814809331246057920}
   - component: {fileID: 2264688508552750656}
   - component: {fileID: 5958862319612910177}
-  - component: {fileID: 5251032659311202941}
+  - component: {fileID: 2982306355494604809}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -260,7 +260,7 @@ MonoBehaviour:
   currentSanity: 0
   restorePerSecond: 5
   restoreDelay: 1
---- !u!114 &5251032659311202941
+--- !u!114 &2982306355494604809
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -269,11 +269,18 @@ MonoBehaviour:
   m_GameObject: {fileID: 637633810684886363}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3486545958118fd409f5541c4cd76e70, type: 3}
+  m_Script: {fileID: 11500000, guid: 99af236289c043a4f9bff123466efb78, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SanityEffects
-  sanity: {fileID: 5958862319612910177}
-  volume: {fileID: 0}
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerInteractor
+  cam: {fileID: 7108941237136426667}
+  promptRoot: {fileID: 0}
+  promptText: {fileID: 0}
+  interactMask:
+    serializedVersion: 2
+    m_Bits: 512
+  range: 2.5
+  aimRadius: 0.6
+  surfaceSlack: 0.3
 --- !u!1 &943019666303747089
 GameObject:
   m_ObjectHideFlags: 0
@@ -680,7 +687,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4248616001270158275, guid: 78ea325b08bc4ba48a8618817144fc97, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

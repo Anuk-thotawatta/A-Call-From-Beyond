@@ -1,26 +1,37 @@
 using System;
 using UnityEngine;
 
+[Flags]
+public enum ItemId
+{
+    None       = 0,
+    Flashlight = 1 << 0,
+    PowerCable = 1 << 1,
+    Disk1      = 1 << 2,
+    Disk2      = 1 << 3,
+    Disk3      = 1 << 4,
+    Disk4      = 1 << 5,
+    GateKey1   = 1 << 6,
+    GateKey2   = 1 << 7,
+    AllDisks   = Disk1 | Disk2 | Disk3 | Disk4
+}
+
 public class GameState : MonoBehaviour
 {
     public static GameState Instance { get; private set; }
 
-    [Header("Config")]
-    [SerializeField] private int keysRequired = 4;
-
     [Header("State (read-only at runtime)")]
+    [SerializeField] private ItemId items;
     [SerializeField] private bool radioPowered;
     [SerializeField] private bool monolithAwake;
-    [SerializeField] private int keys;
 
     public bool RadioPowered => radioPowered;
     public bool MonolithAwake => monolithAwake;
-    public int Keys => keys;
-    public int KeysRequired => keysRequired;
-    public bool HasAllKeys => keys >= keysRequired;
+    public bool HasAllDisks => Has(ItemId.AllDisks);
 
     // Subscribe to these from UI, monolith, whirlpool, radio, etc.
-    public event Action<int> OnKeysChanged;
+    public event Action<ItemId> OnItemCollected;   // fires once per newly collected item
+    public event Action OnItemsChanged;            // fires on any change (give, remove, reset, load)
     public event Action OnRadioPowered;
     public event Action OnMonolithAwake;
 
@@ -35,11 +46,21 @@ public class GameState : MonoBehaviour
         DontDestroyOnLoad(gameObject);
     }
 
-    public void AddKey()
+    public bool Has(ItemId item) => item != ItemId.None && (items & item) == item;
+
+    public void Give(ItemId item)
     {
-        if (keys >= keysRequired) return;
-        keys++;
-        OnKeysChanged?.Invoke(keys);
+        if (item == ItemId.None || Has(item)) return;
+        items |= item;
+        OnItemCollected?.Invoke(item);
+        OnItemsChanged?.Invoke();
+    }
+
+    public void Remove(ItemId item)   // e.g. cable used up on the radio
+    {
+        if (item == ItemId.None || (items & item) == ItemId.None) return;
+        items &= ~item;
+        OnItemsChanged?.Invoke();
     }
 
     public void PowerRadio()
@@ -54,26 +75,28 @@ public class GameState : MonoBehaviour
     public bool TryAwakenMonolith()
     {
         if (monolithAwake) return true;
-        if (!HasAllKeys) return false;
+        if (!HasAllDisks) return false;
         monolithAwake = true;
         OnMonolithAwake?.Invoke();
         return true;
     }
 
+    // Use for "New Game" only. Do NOT call on checkpoint respawn:
+    // respawn doesn't reload the scene, so picked-up items stay collected.
     public void ResetState()
     {
+        items = ItemId.None;
         radioPowered = false;
         monolithAwake = false;
-        keys = 0;
-        OnKeysChanged?.Invoke(keys);
+        OnItemsChanged?.Invoke();
     }
 
     // For the save system later: apply loaded values without firing "first time" events twice.
-    public void LoadState(int savedKeys, bool savedRadio, bool savedMonolith)
+    public void LoadState(ItemId savedItems, bool savedRadio, bool savedMonolith)
     {
-        keys = Mathf.Clamp(savedKeys, 0, keysRequired);
+        items = savedItems;
         radioPowered = savedRadio;
         monolithAwake = savedMonolith;
-        OnKeysChanged?.Invoke(keys);
+        OnItemsChanged?.Invoke();
     }
 }
