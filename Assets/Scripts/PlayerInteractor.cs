@@ -15,6 +15,7 @@ public class PlayerInteractor : MonoBehaviour
     public float aimRadius = 0.3f;
     [Tooltip("Items resting on a surface sit slightly behind the surface hit.")]
     public float surfaceSlack = 0.3f;
+    Outline currentOutline;
 
     IInteractable current;
     string shownPrompt;
@@ -33,8 +34,11 @@ public class PlayerInteractor : MonoBehaviour
         if (string.IsNullOrEmpty(prompt))
         {
             HidePrompt();
+            SetOutline(null);
             return;
         }
+
+        SetOutline(GetOutline(current));
 
         if (prompt != shownPrompt)
         {
@@ -80,5 +84,30 @@ public class PlayerInteractor : MonoBehaviour
     public void TryInteract()
     {
         if (current != null) current.Interact();
+    }
+
+    void SetOutline(Outline next)
+    {
+        if (next == currentOutline) return;
+
+        if (currentOutline != null) currentOutline.enabled = false;
+        currentOutline = next;
+        if (currentOutline != null) currentOutline.enabled = true;
+    }
+
+    Outline GetOutline(IInteractable target)
+    {
+        if (target is Component c)
+        {
+            Outline o = c.GetComponentInParent<Outline>();
+            if (o == null) o = c.GetComponentInChildren<Outline>();
+            return o;
+        }
+        return null;
+    }
+
+    void OnDisable()
+    {
+        SetOutline(null);
     }
 }

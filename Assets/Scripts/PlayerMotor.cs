@@ -11,6 +11,9 @@ public class PlayerMotor : MonoBehaviour
     private bool lerpCrouch;
     private bool crouching;
     private bool sprinting;
+    public bool IsCrouching => crouching;
+    public bool IsSprinting => sprinting && !crouching;
+    public bool Grounded => isGrounded;
     public float walkSpeed = 5f;
     public float sprintSpeed = 8f;
     public float gravity = -9.8f;
@@ -101,7 +104,7 @@ public class PlayerMotor : MonoBehaviour
         lerpCrouch = true;
     }
 
-        public void SetSprint(bool value)
+    public void SetSprint(bool value)
     {
         sprinting = value;
 

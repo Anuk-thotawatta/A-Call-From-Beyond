@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class MonsterRadiusBehavior : MonoBehaviour
+public class AuraOfInsanity : MonoBehaviour
 {
     [Header("Radiuses")]
     [Min(0.1f)]
