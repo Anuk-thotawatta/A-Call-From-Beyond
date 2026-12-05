@@ -5,22 +5,22 @@ using UnityEngine;
 [Flags]
 public enum ItemId
 {
-    None       = 0,
+    None = 0,
     Flashlight = 1 << 0,
     PowerCable = 1 << 1,
-    Disk1      = 1 << 2,
-    Disk2      = 1 << 3,
-    Disk3      = 1 << 4,
-    Disk4      = 1 << 5,
-    GateKey1   = 1 << 6,
-    GateKey2   = 1 << 7,
-    AllDisks   = Disk1 | Disk2 | Disk3 | Disk4
+    Disk1 = 1 << 2,
+    Disk2 = 1 << 3,
+    Disk3 = 1 << 4,
+    Disk4 = 1 << 5,
+    GateKey1 = 1 << 6,
+    GateKey2 = 1 << 7,
+    AllDisks = Disk1 | Disk2 | Disk3 | Disk4
 }
 
 public enum StructureId
 {
-    MazeTemple   = 0,   // Structure 1, Gary
-    OpenTemple   = 1,   // Structure 2, Harry
+    MazeTemple = 0,   // Structure 1, Gary
+    OpenTemple = 1,   // Structure 2, Harry
     HidingTemple = 2    // Structure 3, Larry
 }
 
@@ -236,6 +236,8 @@ public class GameState : MonoBehaviour
     }
 
     // ---------- Documents ----------
+    public const int DocumentCount = 10;
+    public int DocumentsReadCount => documentsRead.Count;
 
     public bool HasReadDocument(string id) => documentsRead.Contains(id);
 
