@@ -15,7 +15,6 @@ public class GateInteract : MonoBehaviour, IInteractable
     public AudioClip lockedSound;           // optional: pressed E without the key
 
     AudioSource source;
-    static AudioClip dummy;
 
     public string Prompt
     {

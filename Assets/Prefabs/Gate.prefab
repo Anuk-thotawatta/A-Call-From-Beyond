@@ -296,7 +296,6 @@ GameObject:
   m_Component:
   - component: {fileID: 929580766366501956}
   - component: {fileID: 1544842686136177423}
-  - component: {fileID: 5675223749264458678}
   m_Layer: 0
   m_Name: Gate
   m_TagString: Untagged
@@ -344,24 +343,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &5675223749264458678
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6114743399188374235}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fdabbb756bba43c43b287df7eac721a2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GateInteract
-  gate: 1
-  animator: {fileID: 1544842686136177423}
-  openTrigger: Open
-  openState: gateOpen
-  openSound: {fileID: 8300000, guid: 955ed635c9a3b5745a80f977e6111ba9, type: 3}
-  lockedSound: {fileID: 8300000, guid: cea25e8693a11b549b09a26a8473a9a1, type: 3}
 --- !u!1 &8592344578391106383
 GameObject:
   m_ObjectHideFlags: 0
@@ -480,6 +461,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: c202a10fe42c34d409cc2a1a91bfc910, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1396335785261768773}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: c202a10fe42c34d409cc2a1a91bfc910, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7883596190621631612}
   m_SourcePrefab: {fileID: 100100000, guid: c202a10fe42c34d409cc2a1a91bfc910, type: 3}
 --- !u!1 &1472352655890560712 stripped
 GameObject:
@@ -525,6 +509,24 @@ MonoBehaviour:
   precomputeOutline: 0
   bakeKeys: []
   bakeValues: []
+--- !u!114 &7883596190621631612
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1472352655890560712}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fdabbb756bba43c43b287df7eac721a2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GateInteract
+  gate: 1
+  animator: {fileID: 1544842686136177423}
+  openTrigger: Open
+  openState: gateOpen
+  openSound: {fileID: 8300000, guid: 955ed635c9a3b5745a80f977e6111ba9, type: 3}
+  lockedSound: {fileID: 8300000, guid: cea25e8693a11b549b09a26a8473a9a1, type: 3}
 --- !u!4 &2244209180892589170 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: c202a10fe42c34d409cc2a1a91bfc910, type: 3}
