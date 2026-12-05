@@ -35,6 +35,7 @@ public enum GateId
 public class GameStateData
 {
     public ItemId items;
+    public ItemId disksPlaced;          // NEW
     public bool radioPowered;
     public bool monolithAwake;
     public bool rescueCalled;
@@ -54,6 +55,7 @@ public class GameState : MonoBehaviour
 
     [Header("State (read-only at runtime)")]
     [SerializeField] private ItemId items;
+    [SerializeField] private ItemId disksPlaced;                 // NEW
     [SerializeField] private bool radioPowered;
     [SerializeField] private bool monolithAwake;
     [SerializeField] private bool rescueCalled;
@@ -69,12 +71,14 @@ public class GameState : MonoBehaviour
     public bool MonolithAwake => monolithAwake;
     public bool RescueCalled => rescueCalled;
     public bool HasAllDisks => Has(ItemId.AllDisks);
+    public bool HasPlacedAllDisks => (disksPlaced & ItemId.AllDisks) == ItemId.AllDisks;   // NEW
     public bool PortalOpen => monolithAwake;                    // monolith wakes -> whirlpool portal restored
     public bool CanCallForRescue => radioPowered && monolithAwake;
 
     // Subscribe to these from UI, monolith, whirlpool, radio, glyphs, doors, gates, etc.
     public event Action<ItemId> OnItemCollected;                // once per newly collected item
     public event Action OnItemsChanged;                         // any change (give, remove, reset, load)
+    public event Action<ItemId> OnDiskPlaced;                   // NEW
     public event Action OnRadioPowered;
     public event Action OnMonolithAwake;
     public event Action OnRescueCalled;                         // ending trigger
@@ -129,6 +133,20 @@ public class GameState : MonoBehaviour
         OnItemsChanged?.Invoke();
     }
 
+    // ---------- Rune disk placement (NEW) ----------
+
+    public bool IsDiskPlaced(ItemId disk) => disk != ItemId.None && (disksPlaced & disk) == disk;
+
+    // Interact with a pedestal holding the disk. The disk stays in the inventory.
+    public bool TryPlaceDisk(ItemId disk)
+    {
+        if (IsDiskPlaced(disk)) return true;
+        if (!Has(disk)) return false;
+        disksPlaced |= disk;
+        OnDiskPlaced?.Invoke(disk);
+        return true;
+    }
+
     // ---------- Glyphs and doors ----------
 
     public bool IsGlyphLit(StructureId s, int glyph)
@@ -163,6 +181,7 @@ public class GameState : MonoBehaviour
     // ---------- Gates ----------
 
     public bool IsGateOpen(GateId g) => gatesOpen[(int)g];
+    public bool HasGateKey(GateId g) => Has(gateKeys[(int)g]);
 
     // Call when the player walks into a gate trigger. Returns true if it is (now) open.
     // The key is not consumed, and the gate stays open for the rest of the game.
@@ -234,6 +253,7 @@ public class GameState : MonoBehaviour
     public void ResetState()
     {
         items = ItemId.None;
+        disksPlaced = ItemId.None;      // NEW
         radioPowered = false;
         monolithAwake = false;
         rescueCalled = false;
@@ -249,6 +269,7 @@ public class GameState : MonoBehaviour
         return new GameStateData
         {
             items = items,
+            disksPlaced = disksPlaced,  // NEW
             radioPowered = radioPowered,
             monolithAwake = monolithAwake,
             rescueCalled = rescueCalled,
@@ -263,6 +284,7 @@ public class GameState : MonoBehaviour
     {
         if (data == null) return;
         items = data.items;
+        disksPlaced = data.disksPlaced; // NEW
         radioPowered = data.radioPowered;
         monolithAwake = data.monolithAwake;
         rescueCalled = data.rescueCalled;

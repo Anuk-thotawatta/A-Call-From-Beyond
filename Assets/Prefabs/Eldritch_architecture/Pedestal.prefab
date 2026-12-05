@@ -191,6 +191,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -3756473180518285571, guid: 273501c8e3cd92c45bf539a4dd51af5a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1789764683349757279}
+    - targetCorrespondingSourceObject: {fileID: -3756473180518285571, guid: 273501c8e3cd92c45bf539a4dd51af5a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7420558486792967742}
   m_SourcePrefab: {fileID: 100100000, guid: 273501c8e3cd92c45bf539a4dd51af5a, type: 3}
 --- !u!1 &1339137876847541188 stripped
 GameObject:
@@ -258,6 +261,25 @@ MonoBehaviour:
   precomputeOutline: 0
   bakeKeys: []
   bakeValues: []
+--- !u!114 &7420558486792967742
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1339137876847541188}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 92fc110685548f5408dbad8a669037d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DiskPedestal
+  disk: 4
+  insertedDisk: {fileID: 0}
+  placeSound: {fileID: 8300000, guid: e4af1448c27d3ab43b008a990ff99cef, type: 3}
+  missingSound: {fileID: 8300000, guid: e0b8c3815f996d64785aa1c626a3ff28, type: 3}
+  onPlaced:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!4 &6827870705717420754 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 273501c8e3cd92c45bf539a4dd51af5a, type: 3}

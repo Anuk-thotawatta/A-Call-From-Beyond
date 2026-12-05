@@ -33,6 +33,7 @@ public class PlayerInteractor : MonoBehaviour
         string prompt = current != null ? current.Prompt : null;
         if (string.IsNullOrEmpty(prompt))
         {
+            current = null; 
             HidePrompt();
             SetOutline(null);
             return;
