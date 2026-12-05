@@ -18,7 +18,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: aeacd68060c7d4e49a2c21315cebed4f, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 609.2379
+      value: 631.4
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: aeacd68060c7d4e49a2c21315cebed4f, type: 3}
       propertyPath: m_LocalPosition.y
@@ -26,7 +26,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: aeacd68060c7d4e49a2c21315cebed4f, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 618.9636
+      value: 619.7
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: aeacd68060c7d4e49a2c21315cebed4f, type: 3}
       propertyPath: m_LocalRotation.w
@@ -408,7 +408,7 @@ PrefabInstance:
       addedObject: {fileID: 3910908330014188500}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: aeacd68060c7d4e49a2c21315cebed4f, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 8768845270836293039}
+      addedObject: {fileID: 2127731723845678767}
     - targetCorrespondingSourceObject: {fileID: 4819001077394492298, guid: aeacd68060c7d4e49a2c21315cebed4f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 333767778773789313}
@@ -784,6 +784,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -1449608318845396210, guid: aeacd68060c7d4e49a2c21315cebed4f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7338322631336056779}
+    - targetCorrespondingSourceObject: {fileID: 7579352880391037333, guid: aeacd68060c7d4e49a2c21315cebed4f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7046301064010367602}
   m_SourcePrefab: {fileID: 100100000, guid: aeacd68060c7d4e49a2c21315cebed4f, type: 3}
 --- !u!1 &206064555295102628 stripped
 GameObject:
@@ -3012,6 +3015,33 @@ MonoBehaviour:
   frequencyJitter: 0.15
   targetIntensity: 1
   intensitySmoothing: 3
+--- !u!1 &4363298643556636405 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7579352880391037333, guid: aeacd68060c7d4e49a2c21315cebed4f, type: 3}
+  m_PrefabInstance: {fileID: 6170716223998375776}
+  m_PrefabAsset: {fileID: 0}
+--- !u!64 &7046301064010367602
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4363298643556636405}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 6979941667619310126, guid: aeacd68060c7d4e49a2c21315cebed4f, type: 3}
 --- !u!1 &4472210324356322644 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -1462911016739380684, guid: aeacd68060c7d4e49a2c21315cebed4f, type: 3}
@@ -3964,28 +3994,20 @@ MonoBehaviour:
   innerSanityFillPerSecond: 20
   playerSanity: {fileID: 0}
   playerCamera: {fileID: 0}
---- !u!95 &8768845270836293039
-Animator:
-  serializedVersion: 7
+--- !u!114 &2127731723845678767
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6441168259955067441}
   m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 0}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 038a7cbf0c57dbb4586cc5e8171e7f99, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NoiseListener
+  heardSomething: 0
+  lastHeardPosition: {x: 0, y: 0, z: 0}
 --- !u!1 &6564478775489668168 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -8161790138464169176, guid: aeacd68060c7d4e49a2c21315cebed4f, type: 3}

@@ -109,6 +109,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 280e65969bd60f644b330e8363b756a5, type: 3}
       insertIndex: -1
       addedObject: {fileID: 6210931204310315135}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 280e65969bd60f644b330e8363b756a5, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 821326321453169719}
   m_SourcePrefab: {fileID: 100100000, guid: 280e65969bd60f644b330e8363b756a5, type: 3}
 --- !u!1 &502093485533133496 stripped
 GameObject:
@@ -137,6 +140,31 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 8314571269056883277, guid: 280e65969bd60f644b330e8363b756a5, type: 3}
+--- !u!114 &821326321453169719
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 502093485533133496}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d330f1556b20762478149eeac83ff7dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AuraOfInsanity
+  outerRadius: 3
+  innerRadius: 0.1
+  centerOffset: {x: 0, y: 2.78, z: 0}
+  minSanityFillPerSecond: 2
+  maxSanityFillPerSecond: 3
+  lookAngleThreshold: 50
+  requireLineOfSight: 0
+  obstacleMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  innerSanityFillPerSecond: 30
+  playerSanity: {fileID: 0}
+  playerCamera: {fileID: 0}
 --- !u!4 &989696744101847042 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 280e65969bd60f644b330e8363b756a5, type: 3}

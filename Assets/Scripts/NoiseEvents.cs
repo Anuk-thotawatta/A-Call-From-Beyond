@@ -1,14 +1,15 @@
 using System;
 using UnityEngine;
 
+public enum NoiseType { Footstep, Rock }
+
 // Global "something made a noise" channel.
-// Anything can call NoiseEvents.Emit(...); monsters listen via NoiseListener.
 public static class NoiseEvents
 {
-    public static event Action<Vector3, float> OnNoise;
+    public static event Action<Vector3, float, NoiseType> OnNoise;
 
-    public static void Emit(Vector3 position, float radius)
+    public static void Emit(Vector3 position, float radius, NoiseType type = NoiseType.Footstep)
     {
-        OnNoise?.Invoke(position, radius);
+        OnNoise?.Invoke(position, radius, type);
     }
 }
