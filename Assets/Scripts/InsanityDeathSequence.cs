@@ -12,6 +12,10 @@ public class InsanityDeathSequence : MonoBehaviour
     [SerializeField] private Image deathScreen;             // HUD > DeathScreen
     [SerializeField] private GameObject deathText;          // HUD > DeathScreen > DeathText
 
+    [SerializeField] private GarryAI garry; //for garry
+    [SerializeField] private HarryAI harry; //for harry
+    
+
     [Header("Timing (seconds)")]
     [SerializeField] private float animationLeadTime = 1.5f; // animation plays alone before the fade starts
     [SerializeField] private float fadeDuration = 2f;
@@ -29,11 +33,15 @@ public class InsanityDeathSequence : MonoBehaviour
     private void OnEnable()
     {
         if (sanity != null) sanity.OnPlayerDied += HandlePlayerDied;
+        if (garry != null) garry.OnCaughtPlayer += HandlePlayerDied;
+        if (harry != null) harry.OnCaughtPlayer += HandlePlayerDied;
     }
 
     private void OnDisable()
     {
         if (sanity != null) sanity.OnPlayerDied -= HandlePlayerDied;
+        if (garry != null) garry.OnCaughtPlayer -= HandlePlayerDied;
+        if (harry != null) harry.OnCaughtPlayer -= HandlePlayerDied;
     }
 
     private void HandlePlayerDied()
@@ -42,6 +50,8 @@ public class InsanityDeathSequence : MonoBehaviour
         sequenceStarted = true;
         StartCoroutine(DeathRoutine());
     }
+
+    public void TriggerDeath() => HandlePlayerDied();
 
     private IEnumerator DeathRoutine()
     {

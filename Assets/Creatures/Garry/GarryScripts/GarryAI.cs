@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.AI;
 
 [RequireComponent(typeof(NavMeshAgent), typeof(MonsterVision))]
-public class MonsterAI : MonoBehaviour
+public class GarryAI : MonoBehaviour
 {
     public enum State { Roam, Investigate, Chase, Search }
 

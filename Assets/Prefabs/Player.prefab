@@ -54,6 +54,8 @@ GameObject:
   - component: {fileID: 5883172071695139142}
   - component: {fileID: 5152067925805524750}
   - component: {fileID: 4354534925743220027}
+  - component: {fileID: 9055756360150096584}
+  - component: {fileID: 2793527839457031720}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -205,8 +207,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerLook
   cam: {fileID: 7108941237136426667}
-  xSensitivity: 30
-  ySensitivity: 30
+  xSensitivity: 20
+  ySensitivity: 20
 --- !u!114 &1814809331246057920
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -450,6 +452,53 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &9055756360150096584
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 637633810684886363}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 577a8a438b14c1b428d5b407be6df905, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FlashlightFlicker
+  sanity: {fileID: 5958862319612910177}
+  flashlight: {fileID: 2264688508552750656}
+  beamLight: {fileID: 6447372727199261313}
+  alsoFlicker: []
+  startThreshold: 0.5
+  maxInterval: 12
+  minInterval: 4
+  minBlinks: 2
+  maxBlinks: 5
+  offTime: {x: 0.05, y: 0.15}
+  onTime: {x: 0.08, y: 0.35}
+  blackoutAfterBurst: 1
+  blackoutTime: {x: 2, y: 4}
+  flickerSounds:
+  - {fileID: 8300000, guid: 5b52abb8a85327b4193fe07927a1ea3a, type: 3}
+  blackoutSound: {fileID: 8300000, guid: 5b52abb8a85327b4193fe07927a1ea3a, type: 3}
+  powerBackOnSound: {fileID: 8300000, guid: 2b07c8e88d1823745b00ef705cc75f4c, type: 3}
+  volume: 1
+  pitchRange: {x: 0.95, y: 1.05}
+--- !u!114 &2793527839457031720
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 637633810684886363}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 44a8ca831cfd646478e9b44875ace57a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GlyphCharger
+  flashlight: {fileID: 6447372727199261313}
+  maxDistance: 16
+  aimRadius: 5
+  blockSlack: 0.05
 --- !u!1 &943019666303747089
 GameObject:
   m_ObjectHideFlags: 0
@@ -825,6 +874,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 8060884331747358730}
     m_Modifications:
+    - target: {fileID: 183312028873514903, guid: 78ea325b08bc4ba48a8618817144fc97, type: 3}
+      propertyPath: m_Intensity
+      value: 1000
+      objectReference: {fileID: 0}
     - target: {fileID: 3584246358536604025, guid: 78ea325b08bc4ba48a8618817144fc97, type: 3}
       propertyPath: m_LocalScale.x
       value: 350.00003
@@ -886,6 +939,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 78ea325b08bc4ba48a8618817144fc97, type: 3}
+--- !u!108 &6447372727199261313 stripped
+Light:
+  m_CorrespondingSourceObject: {fileID: 183312028873514903, guid: 78ea325b08bc4ba48a8618817144fc97, type: 3}
+  m_PrefabInstance: {fileID: 6625615306315218198}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &6990984901599211221 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4248616001270158275, guid: 78ea325b08bc4ba48a8618817144fc97, type: 3}

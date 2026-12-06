@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class TentacleWriggle : MonoBehaviour
+public class TentacleMovement : MonoBehaviour
 {
     [Header("Wave")]
     public float strength = 25f;          // angular acceleration (rad/s^2), ignores mass

@@ -1,6 +1,6 @@
 using UnityEngine;
 
-[RequireComponent(typeof(MonsterAI))]
+[RequireComponent(typeof(GarryAI))]
 public class NoiseListener : MonoBehaviour
 {
     public bool heardSomething;
@@ -12,11 +12,11 @@ public class NoiseListener : MonoBehaviour
     [SerializeField] float footstepCooldown = 2.5f; // min seconds between footstep reactions
     [SerializeField] float heardFlagDuration = 1f;  // how long heardSomething stays true
 
-    MonsterAI ai;
+    GarryAI ai;
     float nextFootstepTime;
     float clearFlagTime;
 
-    void Awake() => ai = GetComponent<MonsterAI>();
+    void Awake() => ai = GetComponent<GarryAI>();
     void OnEnable()  { NoiseEvents.OnNoise += HandleNoise; }
     void OnDisable() { NoiseEvents.OnNoise -= HandleNoise; }
 
