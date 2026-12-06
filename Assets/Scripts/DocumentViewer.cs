@@ -83,6 +83,7 @@ public class DocumentViewer : MonoBehaviour
     // Pass an id to jump to that page (used on pickup), or null for the first one.
     public void Open(string id = null)
     {
+        if (PauseMenu.IsPaused) return;
         if (InventoryViewer.Instance != null && InventoryViewer.Instance.IsOpen) return;
         Rebuild();
         if (collected.Count == 0) return;

@@ -19,9 +19,9 @@ public enum ItemId
 
 public enum StructureId
 {
-    MazeTemple = 0,   // Structure 1, Gary
-    OpenTemple = 1,   // Structure 2, Harry
-    HidingTemple = 2    // Structure 3, Larry
+    Structure1 = 0,   // Structure 1, Gary
+    Structure2 = 1,   // Structure 2, Harry
+    Structure3 = 2    // Structure 3, Larry
 }
 
 public enum GateId

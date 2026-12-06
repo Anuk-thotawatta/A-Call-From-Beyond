@@ -205,6 +205,7 @@ public class InventoryViewer : MonoBehaviour
     public void Open()
     {
         if (IsOpen) return;
+        if (PauseMenu.IsPaused) return;
         if (DocumentViewer.Instance != null && DocumentViewer.Instance.IsOpen) return;   // one screen at a time
 
         Rebuild();
