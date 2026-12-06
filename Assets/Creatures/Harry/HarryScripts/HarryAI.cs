@@ -20,6 +20,7 @@ public class HarryAI : MonoBehaviour
 
     [Header("Investigate (rock)")]
     [SerializeField] float rockLingerTime = 6f;     // the player's window to move
+    [SerializeField] float investigateHeight = 4f;   // how low he hovers while checking out a rock
 
     [Header("Hunt (footsteps)")]
     [SerializeField] float huntHeight = 3f;         // flying height while chasing a noise
@@ -72,7 +73,16 @@ public class HarryAI : MonoBehaviour
         var p = GameObject.FindGameObjectWithTag("Player");
         if (p) player = p.transform;
 
-        startGroundPos = agent.nextPosition;   // his spot on the NavMesh, without the hover offset
+        if (!agent.isOnNavMesh)
+        {
+            var filter = new NavMeshQueryFilter { agentTypeID = agent.agentTypeID, areaMask = NavMesh.AllAreas };
+            if (NavMesh.SamplePosition(transform.position, out NavMeshHit hit, 60f, filter))
+                agent.Warp(hit.position);
+            else
+                Debug.LogError("Harry: no NavMesh for agent type 'Harry' near his start position. Bake with that type and place him on the blue.", this);
+        }
+
+        startGroundPos = agent.nextPosition;
         CacheNavMesh();
         EnterPatrol();
     }
@@ -80,6 +90,7 @@ public class HarryAI : MonoBehaviour
     void Update()
     {
         debugState = CurrentState;
+        if (!agent.isOnNavMesh) return;
         if (agent.hasPath) debugDestination = agent.destination;
 
         if (caught) return;
@@ -120,7 +131,7 @@ public class HarryAI : MonoBehaviour
         {
             CurrentState = State.Investigate;
             agent.speed = investigateSpeed;
-            hover.Hover();
+            hover.SetHeight(investigateHeight);
         }
         else
         {
@@ -314,7 +325,7 @@ public class HarryAI : MonoBehaviour
     }
 
     bool Arrived() =>
-        !agent.pathPending && agent.remainingDistance <= agent.stoppingDistance + 0.5f;
+    agent.isOnNavMesh && !agent.pathPending && agent.remainingDistance <= agent.stoppingDistance + 0.5f;
 
     bool RandomNavPoint(Vector3 center, float radius, out Vector3 result)
     {

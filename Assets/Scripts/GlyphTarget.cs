@@ -118,7 +118,7 @@ public class GlyphTarget : MonoBehaviour
 
     void OnValidate()
     {
-        if (wallGlyph == null) Debug.LogWarning($"{name}: wallGlyph is empty.", this);
-        if (doorGlyph == null) Debug.LogWarning($"{name}: doorGlyph is empty, so no door symbol will light.", this);
+        //if (wallGlyph == null) Debug.LogWarning($"{name}: wallGlyph is empty.", this);
+        //if (doorGlyph == null) Debug.LogWarning($"{name}: doorGlyph is empty, so no door symbol will light.", this);
     }
 }

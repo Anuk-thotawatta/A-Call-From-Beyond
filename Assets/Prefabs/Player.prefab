@@ -265,6 +265,13 @@ MonoBehaviour:
   currentSanity: 0
   restorePerSecond: 5
   restoreDelay: 1
+  heartbeatClip: {fileID: 8300000, guid: 2b4f2e52225d2ad4f8a704afffb462fb, type: 3}
+  heartbeatStartThreshold: 0.05
+  heartbeatMinVolume: 0.7
+  heartbeatMaxVolume: 1
+  heartbeatMinPitch: 1
+  heartbeatMaxPitch: 1.6
+  heartbeatSmoothing: 3
 --- !u!114 &2982306355494604809
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -340,9 +347,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerFootsteps
   motor: {fileID: 612846407529606485}
   sprint:
-    volume: 0.55
+    volume: 0.3
     noiseRadius: 20
-    noiseInterval: 0.5
+    noiseInterval: 1
   walk:
     volume: 0.5
     noiseRadius: 8

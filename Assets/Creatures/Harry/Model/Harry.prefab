@@ -17,6 +17,7 @@ GameObject:
   - component: {fileID: 6447557464741300021}
   - component: {fileID: 8997492426567816505}
   - component: {fileID: 8772142061605577687}
+  - component: {fileID: 1044800592121118051}
   m_Layer: 0
   m_Name: Harry
   m_TagString: Untagged
@@ -32,7 +33,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 521522601132769314}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 2, y: 20, z: -65}
   m_LocalScale: {x: 10, y: 10, z: 10}
   m_ConstrainProportionsScale: 1
@@ -237,3 +238,26 @@ MonoBehaviour:
   wallMuffle: 0.5
   footstepCooldown: 2.5
   heardFlagDuration: 1
+--- !u!114 &1044800592121118051
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 521522601132769314}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a69e4e3ce482e9d459d747aae029ad01, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HarryAudio
+  idleClip: {fileID: 0}
+  moveClip: {fileID: 8300000, guid: 63d7e0661fd4ef645ac6ef56d5f41687, type: 3}
+  alertClip: {fileID: 8300000, guid: f83c6f63ec23b3540b3182671b96509c, type: 3}
+  deathClip: {fileID: 8300000, guid: 54b673904417fb149ae455edc00c05eb, type: 3}
+  idleMinInterval: 5
+  idleMaxInterval: 15
+  minPitch: 0.9
+  maxPitch: 1.4
+  maxSpeed: 7
+  minDistance: 5
+  maxDistance: 60
