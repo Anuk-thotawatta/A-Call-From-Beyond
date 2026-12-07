@@ -98,6 +98,8 @@ public class PauseMenu : MonoBehaviour
     {
         Time.timeScale = 1f;
         AudioListener.pause = false;
+        if (SaveManager.Instance != null) SaveManager.Instance.BlockSaving();   // deletes the save, stops pending autosaves
+        else SaveSystem.Delete();
         if (GameState.Instance != null) GameState.Instance.ResetState();
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
@@ -107,6 +109,7 @@ public class PauseMenu : MonoBehaviour
     {
         Time.timeScale = 1f;
         AudioListener.pause = false;
+        if (SaveManager.Instance != null) SaveManager.Instance.SaveNow();       // keep exact position when leaving
         SceneManager.LoadScene("MainMenu");
     }
 
@@ -115,10 +118,11 @@ public class PauseMenu : MonoBehaviour
     {
         Time.timeScale = 1f;
         AudioListener.pause = false;
+        if (SaveManager.Instance != null) SaveManager.Instance.SaveNow();       // add this line
 #if UNITY_EDITOR
         UnityEditor.EditorApplication.isPlaying = false;
 #else
-        Application.Quit();
+    Application.Quit();
 #endif
     }
 }

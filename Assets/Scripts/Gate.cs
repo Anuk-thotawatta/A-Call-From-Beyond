@@ -11,7 +11,8 @@ public class Gate : MonoBehaviour
 
     void Start()
     {
-        GameState.Instance.OnStateLoaded += Refresh;
+        var gs = GameState.Instance;
+        if (gs != null) gs.OnStateLoaded += Refresh;
         Refresh();
     }
 
@@ -24,7 +25,8 @@ public class Gate : MonoBehaviour
     // Snap to the correct state with no animation (scene start, load, reset)
     void Refresh()
     {
-        if (GameState.Instance.IsGateOpen(gate))
+        var gs = GameState.Instance;
+        if (gs != null && animator != null && gs.IsGateOpen(gate))
             animator.Play(openState, 0, 1f);   // jump to the end of the clip
     }
 

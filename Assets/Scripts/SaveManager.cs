@@ -3,13 +3,30 @@ using UnityEngine;
 [DefaultExecutionOrder(-100)]   // runs before pickups' Start, so they see the loaded state and hide themselves
 public class SaveManager : MonoBehaviour
 {
-    [SerializeField] Transform player;
-    [SerializeField] PlayerSanity sanity;       // used to avoid saving while dead
-    [SerializeField] float saveDelay = 1f;      // batches rapid changes into one write
+    public static SaveManager Instance { get; private set; }
+
+    [Header("References")]
+    [SerializeField] Transform player;                       // the object with the CharacterController
+    [SerializeField] PlayerSanity sanity;                    // used to avoid saving while dead
+    [SerializeField] InsanityDeathSequence deathSequence;    // used to avoid saving while a monster is killing you
+
+    [Header("Autosave")]
+    [SerializeField] float saveDelay = 1f;                   // batches rapid changes into one write
+    [Tooltip("Seconds between periodic autosaves. 0 = only save on progress events and on exit.")]
+    [SerializeField] float periodicInterval = 60f;
+    [Tooltip("Periodic saves are skipped while sanity is above this (0-1), so you don't save mid-scare.")]
+    [SerializeField, Range(0f, 1f)] float maxSanityForPeriodic = 0.25f;
 
     GameState gs;
     bool dirty;
+    bool locked;          // true after New Game / Restart / ending: nothing may be written
     float timer;
+    float periodicTimer;
+
+    void Awake()
+    {
+        Instance = this;
+    }
 
     void Start()
     {
@@ -22,6 +39,8 @@ public class SaveManager : MonoBehaviour
             SaveSystem.Pending = null;
         }
 
+        periodicTimer = periodicInterval;
+
         // Subscribe AFTER loading so the load itself doesn't trigger a save
         gs.OnItemCollected += OnItem;
         gs.OnDiskPlaced += OnItem;
@@ -31,11 +50,13 @@ public class SaveManager : MonoBehaviour
         gs.OnDocumentRead += OnDoc;
         gs.OnRadioPowered += MarkDirty;
         gs.OnMonolithAwake += MarkDirty;
+        gs.OnRescueCalled += OnRescue;
     }
 
     // GameState survives scene loads, so we MUST unsubscribe or it will call a destroyed object
     void OnDestroy()
     {
+        if (Instance == this) Instance = null;
         if (gs == null) return;
         gs.OnItemCollected -= OnItem;
         gs.OnDiskPlaced -= OnItem;
@@ -45,6 +66,7 @@ public class SaveManager : MonoBehaviour
         gs.OnDocumentRead -= OnDoc;
         gs.OnRadioPowered -= MarkDirty;
         gs.OnMonolithAwake -= MarkDirty;
+        gs.OnRescueCalled -= OnRescue;
     }
 
     void OnItem(ItemId _) => MarkDirty();
@@ -53,20 +75,41 @@ public class SaveManager : MonoBehaviour
     void OnGate(GateId _) => MarkDirty();
     void OnDoc(string _) => MarkDirty();
 
+    // The game is won: delete the save so "Continue" doesn't drop the player back before the ending.
+    // (Remove these two lines if you'd rather keep the save after the ending.)
+    void OnRescue() => BlockSaving();
+
     void MarkDirty() { dirty = true; timer = saveDelay; }
 
     void Update()
     {
-        if (!dirty) return;
-        timer -= Time.unscaledDeltaTime;
-        if (timer <= 0f) SaveNow();
+        if (locked) return;
+
+        if (dirty)
+        {
+            timer -= Time.unscaledDeltaTime;
+            if (timer <= 0f) SaveNow();
+        }
+
+        if (periodicInterval > 0f)
+        {
+            periodicTimer -= Time.deltaTime;          // scaled: doesn't tick while paused
+            if (periodicTimer <= 0f)
+            {
+                bool calm = sanity == null || sanity.SanityNormalized <= maxSanityForPeriodic;
+                if (calm) { SaveNow(); periodicTimer = periodicInterval; }
+                else periodicTimer = 5f;              // try again soon
+            }
+        }
     }
 
-    public void SaveNow()   // also call this from checkpoints
+    public void SaveNow()   // also call this from checkpoints, the pause menu, etc.
     {
         dirty = false;
-        if (gs.RescueCalled) return;                       // game is over
-        if (sanity != null && sanity.IsDead) return;       // never save a death
+        if (locked || gs == null) return;
+        if (gs.RescueCalled) return;                                          // game is over
+        if (sanity != null && sanity.IsDead) return;                          // never save a death
+        if (deathSequence != null && deathSequence.SequenceStarted) return;   // nor a monster kill
 
         var data = new SaveData { state = gs.Export() };
         if (player != null)
@@ -76,6 +119,20 @@ public class SaveManager : MonoBehaviour
             data.yaw = player.eulerAngles.y;
         }
         SaveSystem.Write(data);
+    }
+
+    // Call before starting a brand-new game from inside the Game scene (Restart).
+    // Deletes the save and stops any pending autosave from re-creating it.
+    public void BlockSaving()
+    {
+        dirty = false;
+        locked = true;
+        SaveSystem.Delete();
+    }
+
+    void OnApplicationQuit()
+    {
+        if (!locked) SaveNow();
     }
 
     void Apply(SaveData data)

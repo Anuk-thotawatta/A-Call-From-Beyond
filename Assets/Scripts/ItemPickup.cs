@@ -12,9 +12,18 @@ public class ItemPickup : MonoBehaviour, IInteractable
 
     void Start()
     {
-        // Already collected (e.g. ticked in GameState for testing): stay hidden,
-        // and still apply its effect so the two systems agree.
-        if (GameState.Instance != null && GameState.Instance.Has(item))
+        var gs = GameState.Instance;
+        if (gs == null) return;
+
+        // The cable is removed from the inventory when plugged in, so use the radio state instead
+        if (item == ItemId.PowerCable && gs.RadioPowered)
+        {
+            gameObject.SetActive(false);
+            return;
+        }
+
+        // Already collected (loaded save or ticked for testing): stay hidden, apply its effect
+        if (gs.Has(item))
         {
             onPickedUp?.Invoke();
             gameObject.SetActive(false);

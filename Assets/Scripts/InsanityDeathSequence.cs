@@ -22,6 +22,7 @@ public class InsanityDeathSequence : MonoBehaviour
     [SerializeField] private float holdDuration = 4f;
 
     private bool sequenceStarted;
+    public bool SequenceStarted => sequenceStarted;
 
     private void Start()
     {

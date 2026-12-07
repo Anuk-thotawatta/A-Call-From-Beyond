@@ -44,6 +44,7 @@ public class GameStateData
     public List<string> documentsRead;
 }
 
+[DefaultExecutionOrder(-200)]
 public class GameState : MonoBehaviour
 {
     public static GameState Instance { get; private set; }

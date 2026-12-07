@@ -13,18 +13,18 @@ public class Radio : MonoBehaviour, IInteractable
 
     AudioSource source;
 
-public string Prompt
-{
-    get
+    public string Prompt
     {
-        var gs = GameState.Instance;
-        if (gs == null) return null;
-        if (gs.RescueCalled) return "Rescue called";     // still shows "E - Rescue called" + outline
-        if (!gs.RadioPowered)
-            return gs.Has(ItemId.PowerCable) ? "Connect power cable" : "Radio (no power)";
-        return gs.CanCallForRescue ? "Call for rescue" : "Radio (no signal)";
+        get
+        {
+            var gs = GameState.Instance;
+            if (gs == null) return null;
+            if (gs.RescueCalled) return "Rescue called";     // still shows "E - Rescue called" + outline
+            if (!gs.RadioPowered)
+                return gs.Has(ItemId.PowerCable) ? "Connect power cable" : "Radio (no power)";
+            return gs.CanCallForRescue ? "Call for rescue" : "Radio (no signal)";
+        }
     }
-}
 
     void Awake()
     {
@@ -34,36 +34,36 @@ public string Prompt
         source.spatialBlend = 1f;        // 3D sound
     }
 
-public void Interact()
-{
-    var gs = GameState.Instance;
-
-    // 1. Not powered yet
-    if (!gs.RadioPowered)
+    public void Interact()
     {
-        if (gs.TryPowerRadio())
+        var gs = GameState.Instance;
+
+        // 1. Not powered yet
+        if (!gs.RadioPowered)
         {
-            Play(connectSound);
-            onPowered?.Invoke();
+            if (gs.TryPowerRadio())
+            {
+                Play(connectSound);
+                onPowered?.Invoke();
+            }
+            else Play(noPowerSound);
+            return;
         }
-        else Play(noPowerSound);
-        return;
-    }
 
-    // 2. Rescue already called: E does nothing
-    if (gs.RescueCalled) return;
+        // 2. Rescue already called: E does nothing
+        if (gs.RescueCalled) return;
 
-    // 3. Powered: call for rescue if the monolith is awake, otherwise static
-    if (gs.TryCallForRescue())
-    {
-        Play(RescueSound);
-        onRescueCalled?.Invoke();
+        // 3. Powered: call for rescue if the monolith is awake, otherwise static
+        if (gs.TryCallForRescue())
+        {
+            Play(RescueSound);
+            onRescueCalled?.Invoke();
+        }
+        else
+        {
+            Play(staticSound);
+        }
     }
-    else
-    {
-        Play(staticSound);
-    }
-}
 
     void Play(AudioClip clip)
     {
@@ -72,5 +72,11 @@ public void Interact()
 
         source.clip = clip;
         source.Play();
+    }
+
+    void Start()
+    {
+        var gs = GameState.Instance;
+        if (gs != null && gs.RadioPowered) onPowered?.Invoke();   // restore visuals after a load
     }
 }

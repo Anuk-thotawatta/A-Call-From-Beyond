@@ -1739,7 +1739,7 @@ GameObject:
   - component: {fileID: 1671290272}
   - component: {fileID: 1671290271}
   m_Layer: 5
-  m_Name: Start Game
+  m_Name: New Game
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2467,7 +2467,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MainMenuManager
   gameScene: Game
   creditsScene: Credits
-  continueButton: {fileID: 0}
+  continueButton: {fileID: 1804673601}
   controlsPanel: {fileID: 1510486119}
 --- !u!82 &1934271958
 AudioSource:

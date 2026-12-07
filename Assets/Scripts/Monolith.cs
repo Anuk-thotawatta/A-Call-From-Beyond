@@ -36,6 +36,7 @@ public class Monolith : MonoBehaviour
                 handledAwake = true;
                 spinning = true;
                 spinTime = rampUpTime;
+                onAwakened?.Invoke();
             }
             else if (gs.HasPlacedAllDisks)
             {
