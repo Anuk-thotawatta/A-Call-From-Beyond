@@ -126,4 +126,14 @@ public class PlayerSanity : MonoBehaviour
         currentSanity = 0f;
         OnSanityChanged?.Invoke(currentSanity, maxSanity);
     }
+
+    public void Kill()
+    {
+        if (IsDead) return;
+
+        currentSanity = maxSanity;
+        IsDead = true;
+        OnSanityChanged?.Invoke(currentSanity, maxSanity);
+        OnPlayerDied?.Invoke();   // death screen, input lock, etc. already listen to this
+    }
 }

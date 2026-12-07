@@ -153,7 +153,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 738400a6a00777f44a2c249a29a8a71b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
-  noiseRadius: 30
+  noiseRadius: 60
   minImpactSpeed: 2
   impactSound: {fileID: 8300000, guid: 54fc53f2739b7ec47a41f34d7531ae87, type: 3}
   lifetimeAfterImpact: 0.5

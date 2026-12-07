@@ -14,7 +14,7 @@ public class InsanityDeathSequence : MonoBehaviour
 
     [SerializeField] private GarryAI garry; //for garry
     [SerializeField] private HarryAI harry; //for harry
-    
+
 
     [Header("Timing (seconds)")]
     [SerializeField] private float animationLeadTime = 1.5f; // animation plays alone before the fade starts
@@ -83,6 +83,8 @@ public class InsanityDeathSequence : MonoBehaviour
         yield return new WaitForSeconds(holdDuration);
 
         // 5. Restart (temporary: replace with "load last save" later)
+        //SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        if (SaveSystem.TryRead(out var data)) SaveSystem.Pending = data;
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 

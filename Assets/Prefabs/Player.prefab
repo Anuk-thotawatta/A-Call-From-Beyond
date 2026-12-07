@@ -56,6 +56,7 @@ GameObject:
   - component: {fileID: 4354534925743220027}
   - component: {fileID: 9055756360150096584}
   - component: {fileID: 2793527839457031720}
+  - component: {fileID: 732084280682266528}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -187,7 +188,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMotor
   walkSpeed: 4
-  sprintSpeed: 10
+  sprintSpeed: 8
   gravity: -20
   jumpHeight: 1
   crouchTimer: 0.3
@@ -348,15 +349,15 @@ MonoBehaviour:
   motor: {fileID: 612846407529606485}
   sprint:
     volume: 0.3
-    noiseRadius: 20
+    noiseRadius: 30
     noiseInterval: 1
   walk:
     volume: 0.5
-    noiseRadius: 8
+    noiseRadius: 15
     noiseInterval: 0.5
   crouch:
     volume: 0.2
-    noiseRadius: 2.5
+    noiseRadius: 5
     noiseInterval: 0.7
   minPitch: 0.5
   maxPitch: 2
@@ -506,6 +507,23 @@ MonoBehaviour:
   maxDistance: 16
   aimRadius: 5
   blockSlack: 0.05
+--- !u!114 &732084280682266528
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 637633810684886363}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 069bcf992a27a0642a0988bf1f53c75c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SlopeSlide
+  maxSlope: 60
+  slideSpeed: 4
+  groundMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!1 &943019666303747089
 GameObject:
   m_ObjectHideFlags: 0
