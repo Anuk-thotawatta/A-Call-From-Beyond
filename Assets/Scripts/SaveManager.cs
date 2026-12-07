@@ -130,6 +130,13 @@ public class SaveManager : MonoBehaviour
         SaveSystem.Delete();
     }
 
+    // Stops autosaves without touching the save file (used when reloading from the last save)
+public void SuspendSaving()
+{
+    dirty = false;
+    locked = true;
+}
+
     void OnApplicationQuit()
     {
         if (!locked) SaveNow();

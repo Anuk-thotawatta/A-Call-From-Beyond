@@ -123,7 +123,7 @@ public class EyelidController : MonoBehaviour
             pairs.Add(pair);
         }
 
-        Debug.Log($"EyelidController: found {pairs.Count} eyelid pairs");
+        //Debug.Log($"EyelidController: found {pairs.Count} eyelid pairs");
     }
 
     Lid BuildLid(Transform bone, Transform eye, Vector3 center)

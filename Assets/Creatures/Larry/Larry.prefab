@@ -690,7 +690,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LarryCatchHandler
   monster: {fileID: 6419505998217541236}
   playerSanity: {fileID: 0}
-  killDelay: 1.5
+  killDelay: 0.5
 --- !u!114 &6822810061544277833
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -718,8 +718,8 @@ MonoBehaviour:
   voiceVolume: 1
   stepPitchRange: {x: 0.9, y: 1.1}
   ambientPitchDash: 1.25
-  minDistance: 2
-  maxDistance: 15
+  minDistance: 1
+  maxDistance: 60
   voiceMaxDistance: 30
   ambientMaxDistance: 30
 --- !u!4 &3347714271479475893 stripped

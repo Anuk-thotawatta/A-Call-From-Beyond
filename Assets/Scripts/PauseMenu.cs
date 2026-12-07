@@ -98,12 +98,16 @@ public class PauseMenu : MonoBehaviour
     {
         Time.timeScale = 1f;
         AudioListener.pause = false;
-        if (SaveManager.Instance != null) SaveManager.Instance.BlockSaving();   // deletes the save, stops pending autosaves
-        else SaveSystem.Delete();
-        if (GameState.Instance != null) GameState.Instance.ResetState();
+
+        if (SaveManager.Instance != null) SaveManager.Instance.SuspendSaving();
+
+        if (SaveSystem.TryRead(out var data))
+            SaveSystem.Pending = data;                  // reload at the last save
+        else if (GameState.Instance != null)
+            GameState.Instance.ResetState();            // no save exists yet: start fresh
+
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
-
     // Wire to the Main menu button
     public void MainMenu()
     {
