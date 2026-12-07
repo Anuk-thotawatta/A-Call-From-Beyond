@@ -3,7 +3,27 @@ guid: 5d8ef761080f69c48850ea521ce877d9
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: body
+    second: {fileID: 2100000, guid: e9fff4c6eae54644db3ae806c7df7358, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: eye
+    second: {fileID: 2100000, guid: 5d5a439787f2ee248b6b9983b55ae7e1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: skin
+    second: {fileID: 2100000, guid: eb33e67caa7bb6948b82ef6427f4c0f9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: suckers
+    second: {fileID: 2100000, guid: d6c7880180022f34a98690e8614b7ae7, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
