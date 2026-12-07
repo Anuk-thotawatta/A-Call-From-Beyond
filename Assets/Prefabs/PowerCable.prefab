@@ -10,15 +10,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 79245a9973eb8ae42a0a6006d5dd8557, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 990.2042
+      value: 655.558
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 79245a9973eb8ae42a0a6006d5dd8557, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 20.903
+      value: 13.566
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 79245a9973eb8ae42a0a6006d5dd8557, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 657.1318
+      value: 630.515
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 79245a9973eb8ae42a0a6006d5dd8557, type: 3}
       propertyPath: m_LocalRotation.w
@@ -86,7 +86,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -106,7 +106,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemPickup
   item: 2
   prompt: Pick up Power Cable
-  pickupSound: {fileID: 0}
+  pickupSound: {fileID: 8300000, guid: 1bf08500f5871ee4e8b2bd20cf00dc9d, type: 3}
   onPickedUp:
     m_PersistentCalls:
       m_Calls: []

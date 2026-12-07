@@ -87,16 +87,6 @@
                     "priority": 0
                 },
                 {
-                    "name": "ToggleInventory",
-                    "type": "Button",
-                    "id": "d6a4d4bf-c7c4-45eb-9efb-ad9b84012e1c",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false,
-                    "priority": 0
-                },
-                {
                     "name": "Journal",
                     "type": "Button",
                     "id": "a43fa6a2-55e9-400b-837a-cd0f5f6bb1b3",
@@ -257,17 +247,6 @@
                     "processors": "",
                     "groups": "",
                     "action": "FlashLight",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "38b74d3c-e56c-48c8-a021-2642348a6925",
-                    "path": "<Keyboard>/tab",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "ToggleInventory",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
