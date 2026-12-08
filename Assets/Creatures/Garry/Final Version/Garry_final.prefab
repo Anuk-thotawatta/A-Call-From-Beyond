@@ -3054,7 +3054,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MonsterVision
   eye: {fileID: 5781263161253115610}
-  viewDistance: 25
+  viewDistance: 35
   viewAngle: 90
   obstacleMask:
     serializedVersion: 2

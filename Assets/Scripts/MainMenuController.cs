@@ -4,8 +4,11 @@ using UnityEngine.SceneManagement;
 public class MainMenuController : MonoBehaviour
 {
     [Header("Scenes")]
-    [Tooltip("Exact scene name, must be in Build Profiles > Scenes In Build.")]
-    public string gameScene = "Game";
+    [Tooltip("Scene played when starting a new game.")]
+    public string newGameScene = "Intro";
+
+    [Tooltip("The actual game scene, loaded directly by Continue.")]
+    public string continueScene = "Game";
 
     [Tooltip("Exact scene name of the credits scene, must also be in Scenes In Build.")]
     public string creditsScene = "Credits";
@@ -41,12 +44,24 @@ public class MainMenuController : MonoBehaviour
         if (controlsPanel != null) controlsPanel.SetActive(false);
     }
 
-    // Wire to the Play button
+    // Wire to the New Game / Play button
     public void Play()
     {
-        SaveSystem.Delete();// GameState survives scene changes (DontDestroyOnLoad), so wipe it for a new game.
+        SaveSystem.Delete();   // GameState survives scene changes (DontDestroyOnLoad), so wipe it for a new game.
         if (GameState.Instance != null) GameState.Instance.ResetState();
-        SceneManager.LoadScene(gameScene);
+
+        IntroText.PlayWakeUp = false;   // the Intro scene turns this on when it hands over to Game
+        SceneManager.LoadScene(newGameScene);
+    }
+
+    // Wire to the Continue button
+    public void Continue()
+    {
+        if (!SaveSystem.TryRead(out var data)) return;
+        SaveSystem.Pending = data;
+
+        IntroText.PlayWakeUp = false;   // loading a save never plays the intro or wake up effect
+        SceneManager.LoadScene(continueScene);
     }
 
     // Wire to the Credits button
@@ -65,13 +80,6 @@ public class MainMenuController : MonoBehaviour
     public void HideControls()
     {
         if (controlsPanel != null) controlsPanel.SetActive(false);
-    }
-
-    public void Continue()
-    {
-        if (!SaveSystem.TryRead(out var data)) return;
-        SaveSystem.Pending = data;
-        SceneManager.LoadScene(gameScene);
     }
 
     // Wire to the Quit button

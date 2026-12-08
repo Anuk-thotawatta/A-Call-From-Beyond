@@ -7,17 +7,17 @@ TerrainLayer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: darksand01layer
-  m_DiffuseTexture: {fileID: 2800000, guid: d5ac78c779b65004bbed89d468e9b34e, type: 3}
-  m_NormalMapTexture: {fileID: 2800000, guid: 240f6ff36297a904f9b28c8edf909aec, type: 3}
+  m_DiffuseTexture: {fileID: 2800000, guid: 94ff3f7427a0f6c45b242119a8c26bfa, type: 3}
+  m_NormalMapTexture: {fileID: 2800000, guid: 14278d0c16c13c14b849b4ec71389ba8, type: 3}
   m_MaskMapTexture: {fileID: 0}
-  m_TileSize: {x: 3, y: 3}
+  m_TileSize: {x: 2, y: 2}
   m_TileOffset: {x: 0, y: 0}
   m_Specular: {r: 0, g: 0, b: 0, a: 0}
   m_Metallic: 0
   m_Smoothness: 0
   m_NormalScale: 0.75
   m_DiffuseRemapMin: {x: 0, y: 0, z: 0, w: 0}
-  m_DiffuseRemapMax: {x: 1, y: 1, z: 1, w: 1}
+  m_DiffuseRemapMax: {x: 0.24528301, y: 0.22187436, z: 0.17702028, w: 1}
   m_MaskMapRemapMin: {x: 0, y: 0, z: 0, w: 0}
   m_MaskMapRemapMax: {x: 1, y: 1, z: 1, w: 1}
   m_SmoothnessSource: 1

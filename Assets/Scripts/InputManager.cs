@@ -59,9 +59,15 @@ public class NewMonoBehaviourScript : MonoBehaviour
     {
         onFoot.Disable();
     }
+
     public void LockControls()
     {
         onFoot.Disable();        // all actions off, ReadValue() returns zero
         motor.SetSprint(false);  // a held Shift would otherwise stay "pressed"
+    }
+
+    public void UnlockControls()
+    {
+        onFoot.Enable();
     }
 }
