@@ -111,6 +111,14 @@ public class SaveManager : MonoBehaviour
         if (sanity != null && sanity.IsDead) return;                          // never save a death
         if (deathSequence != null && deathSequence.SequenceStarted) return;   // nor a monster kill
 
+        // No-save zone (boss rooms): hold the save until the player has left
+        if (player != null && NoSaveZone.Contains(player.position + Vector3.up * 0.9f))
+        {
+            dirty = true;
+            timer = 0.5f;      // check again twice a second
+            return;
+        }
+
         var data = new SaveData { state = gs.Export() };
         if (player != null)
         {
@@ -131,11 +139,11 @@ public class SaveManager : MonoBehaviour
     }
 
     // Stops autosaves without touching the save file (used when reloading from the last save)
-public void SuspendSaving()
-{
-    dirty = false;
-    locked = true;
-}
+    public void SuspendSaving()
+    {
+        dirty = false;
+        locked = true;
+    }
 
     void OnApplicationQuit()
     {
