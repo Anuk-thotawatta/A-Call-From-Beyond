@@ -446,7 +446,7 @@ PrefabInstance:
     - target: {fileID: -2245623774801616189, guid: c202a10fe42c34d409cc2a1a91bfc910, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: -6478536213147159724, guid: da9f73c8e99ace9409f9eff967d93ece, type: 3}
+      objectReference: {fileID: -817613205732023585, guid: 98aed34924c6d78479bc4688d5ef0854, type: 3}
     - target: {fileID: 919132149155446097, guid: c202a10fe42c34d409cc2a1a91bfc910, type: 3}
       propertyPath: m_Name
       value: cardReader

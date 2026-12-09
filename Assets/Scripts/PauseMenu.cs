@@ -13,6 +13,8 @@ public class PauseMenu : MonoBehaviour
     public Behaviour[] disableWhileOpen;
     [Tooltip("Optional. Pausing is blocked while this is active (drag in your DeathScreen).")]
     public GameObject blockWhileActive;
+    [Tooltip("Optional. Controls list, hidden until the Controls button is pressed.")]
+    public GameObject controlsPanel;
 
     CursorLockMode previousLock;
     bool previousVisible;
@@ -24,6 +26,7 @@ public class PauseMenu : MonoBehaviour
     void Awake()
     {
         panel.SetActive(false);
+        if (controlsPanel != null) controlsPanel.SetActive(false);
         Time.timeScale = 1f;          // in case a previous session left it frozen
         AudioListener.pause = false;
 
@@ -54,10 +57,15 @@ public class PauseMenu : MonoBehaviour
 
     void TogglePause()
     {
-        if (IsPaused) { Resume(); return; }
+        if (IsPaused)
+        {
+            // Esc backs out of the controls page first, then resumes
+            if (controlsPanel != null && controlsPanel.activeSelf) { HideControls(); return; }
+            Resume();
+            return;
+        }
 
         if (blockWhileActive != null && blockWhileActive.activeInHierarchy) return;
-        // Esc closes the journal or inventory first (they close in their own Update, after this)
         if (DocumentViewer.Instance != null && DocumentViewer.Instance.IsOpen) return;
         if (InventoryViewer.Instance != null && InventoryViewer.Instance.IsOpen) return;
 
@@ -74,6 +82,7 @@ public class PauseMenu : MonoBehaviour
         Cursor.visible = true;
 
         panel.SetActive(true);
+        if (controlsPanel != null) controlsPanel.SetActive(false);
         foreach (var b in disableWhileOpen) if (b != null) b.enabled = false;
         Time.timeScale = 0f;
         AudioListener.pause = true;
@@ -85,6 +94,7 @@ public class PauseMenu : MonoBehaviour
         if (!IsPaused) return;
 
         panel.SetActive(false);
+        if (controlsPanel != null) controlsPanel.SetActive(false);
         Time.timeScale = 1f;
         AudioListener.pause = false;
         foreach (var b in disableWhileOpen) if (b != null) b.enabled = true;
@@ -107,6 +117,18 @@ public class PauseMenu : MonoBehaviour
             GameState.Instance.ResetState();            // no save exists yet: start fresh
 
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
+
+    // Wire to the Controls button
+    public void ShowControls()
+    {
+        if (controlsPanel != null) controlsPanel.SetActive(true);
+    }
+
+    // Wire to the Back button inside the controls panel
+    public void HideControls()
+    {
+        if (controlsPanel != null) controlsPanel.SetActive(false);
     }
     // Wire to the Main menu button
     public void MainMenu()

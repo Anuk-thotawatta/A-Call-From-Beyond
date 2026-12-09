@@ -13,8 +13,7 @@ public class DeathZone : MonoBehaviour
 
     void OnTriggerEnter(Collider other)
     {
-        // Works even if the collider is on a child of the player
         if (other.GetComponentInParent<PlayerSanity>() == null) return;
-        if (deathSequence != null) deathSequence.TriggerDeath();
+        if (deathSequence != null) deathSequence.TriggerInstantDeath();
     }
 }

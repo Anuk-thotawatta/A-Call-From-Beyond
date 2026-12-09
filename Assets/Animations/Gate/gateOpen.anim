@@ -71,7 +71,7 @@ AnimationClip:
   - serializedVersion: 2
     curve:
     - time: 0
-      value: {fileID: -6478536213147159724, guid: da9f73c8e99ace9409f9eff967d93ece, type: 3}
+      value: {fileID: -817613205732023585, guid: 98aed34924c6d78479bc4688d5ef0854, type: 3}
     - time: 0.18333334
       value: {fileID: 1151844921754575795, guid: c202a10fe42c34d409cc2a1a91bfc910, type: 3}
     attribute: 'm_Materials.Array.data[0]'
@@ -84,7 +84,7 @@ AnimationClip:
     - time: 0
       value: {fileID: 7211448773848044386, guid: c202a10fe42c34d409cc2a1a91bfc910, type: 3}
     - time: 0.18333334
-      value: {fileID: -6478536213147159724, guid: da9f73c8e99ace9409f9eff967d93ece, type: 3}
+      value: {fileID: -817613205732023585, guid: 98aed34924c6d78479bc4688d5ef0854, type: 3}
     attribute: 'm_Materials.Array.data[0]'
     path: cardReader/Circle.002
     classID: 23
@@ -138,10 +138,10 @@ AnimationClip:
       isSerializeReferenceCurve: 0
       metaData: 0
     pptrCurveMapping:
-    - {fileID: -6478536213147159724, guid: da9f73c8e99ace9409f9eff967d93ece, type: 3}
+    - {fileID: -817613205732023585, guid: 98aed34924c6d78479bc4688d5ef0854, type: 3}
     - {fileID: 1151844921754575795, guid: c202a10fe42c34d409cc2a1a91bfc910, type: 3}
     - {fileID: 7211448773848044386, guid: c202a10fe42c34d409cc2a1a91bfc910, type: 3}
-    - {fileID: -6478536213147159724, guid: da9f73c8e99ace9409f9eff967d93ece, type: 3}
+    - {fileID: -817613205732023585, guid: 98aed34924c6d78479bc4688d5ef0854, type: 3}
   m_AnimationClipSettings:
     serializedVersion: 2
     m_AdditiveReferencePoseClip: {fileID: 0}

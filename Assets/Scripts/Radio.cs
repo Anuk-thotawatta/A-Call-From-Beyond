@@ -21,7 +21,7 @@ public class Radio : MonoBehaviour, IInteractable
             if (gs == null) return null;
             if (gs.RescueCalled) return "Rescue called";     // still shows "E - Rescue called" + outline
             if (!gs.RadioPowered)
-                return gs.Has(ItemId.PowerCable) ? "Connect power cable" : "Radio (no power)";
+                return gs.Has(ItemId.PowerCable) ? "Connect power cable" : "Radio (Power Cable Missing)";
             return gs.CanCallForRescue ? "Call for rescue" : "Radio (no signal)";
         }
     }

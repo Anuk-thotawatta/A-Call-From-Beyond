@@ -16,6 +16,16 @@ public class DocumentViewer : MonoBehaviour
     [Tooltip("The player's InputManager. Disabled while reading so you can't walk or look around.")]
     public Behaviour[] disableWhileOpen;
 
+    [Header("Zoom / Scroll")]
+    public float minZoom = 1f;
+    public float maxZoom = 4f;
+    public float wheelZoomStep = 0.2f;     // 20% per wheel notch
+    public float keyZoomSpeed = 1.5f;      // zoom rate per second with + / -
+    public float keyScrollSpeed = 900f;    // canvas units per second with W / S
+
+    float zoom = 1f;
+    Vector2 pan;
+
     readonly List<string> collected = new List<string>();
     int index;
     int openedFrame;
@@ -102,6 +112,7 @@ public class DocumentViewer : MonoBehaviour
             foreach (var b in disableWhileOpen) if (b != null) b.enabled = false;
         }
         openedFrame = Time.frameCount;
+        ResetView();
     }
 
     void Rebuild()
@@ -122,22 +133,99 @@ public class DocumentViewer : MonoBehaviour
             image.preserveAspect = true;
         }
         if (hint != null)
-            hint.text = collected.Count > 1
-                ? $"{index + 1}/{collected.Count}   A/D - Browse   E - Close"
-                : "E - Close";
+            hint.text = (collected.Count > 1 ? $"{index + 1}/{collected.Count}   A/D - Browse   " : "")
+                      + "Wheel - Zoom   Drag/W/S - Scroll   R - Reset   E - Close";
+    }
+
+    void ResetView()
+    {
+        zoom = 1f;
+        pan = Vector2.zero;
+        ApplyView();
+    }
+
+    // Scales/moves the page and stops you from dragging it off screen
+    void ApplyView()
+    {
+        var rt = image.rectTransform;
+        Vector2 viewport = ((RectTransform)rt.parent).rect.size;
+
+        // Size the sprite is actually drawn at (preserveAspect letterboxing included)
+        Vector2 shown = rt.rect.size;
+        if (image.sprite != null)
+        {
+            Vector2 spr = image.sprite.rect.size;
+            float fit = Mathf.Min(rt.rect.width / spr.x, rt.rect.height / spr.y);
+            shown = spr * fit;
+        }
+        shown *= zoom;
+
+        Vector2 max = Vector2.Max((shown - viewport) * 0.5f, Vector2.zero);
+        pan.x = Mathf.Clamp(pan.x, -max.x, max.x);
+        pan.y = Mathf.Clamp(pan.y, -max.y, max.y);
+
+        rt.localScale = new Vector3(zoom, zoom, 1f);
+        rt.anchoredPosition = pan;
     }
 
     void Update()
     {
+        if (!IsOpen || Time.frameCount == openedFrame) return;
+
+        var kb = Keyboard.current;
+        var mouse = Mouse.current;
+
         // Esc isn't in your Input Actions asset, so it's read directly
-        if (IsOpen && Time.frameCount != openedFrame
-            && Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
-            Close();
+        if (kb != null && kb.escapeKey.wasPressedThisFrame) { Close(); return; }
+
+        float dt = Time.unscaledDeltaTime;
+
+        // ---- Zoom (toward the centre of the view) ----
+        float newZoom = zoom;
+
+        if (mouse != null)
+        {
+            float wheel = mouse.scroll.ReadValue().y;
+            if (Mathf.Abs(wheel) > 0.01f)
+                newZoom *= wheel > 0f ? 1f + wheelZoomStep : 1f / (1f + wheelZoomStep);
+        }
+
+        if (kb != null)
+        {
+            if (kb.equalsKey.isPressed || kb.numpadPlusKey.isPressed) newZoom *= 1f + keyZoomSpeed * dt;
+            if (kb.minusKey.isPressed || kb.numpadMinusKey.isPressed) newZoom /= 1f + keyZoomSpeed * dt;
+        }
+
+        newZoom = Mathf.Clamp(newZoom, minZoom, maxZoom);
+        if (!Mathf.Approximately(newZoom, zoom))
+        {
+            pan *= newZoom / zoom;      // keeps the centre of the view fixed
+            zoom = newZoom;
+        }
+
+        // ---- Pan ----
+        float scaleFactor = image.canvas != null ? image.canvas.scaleFactor : 1f;
+
+        if (mouse != null && mouse.leftButton.isPressed)
+            pan += mouse.delta.ReadValue() / scaleFactor;   // page follows the mouse
+
+        if (kb != null)
+        {
+            float v = 0f;
+            if (kb.wKey.isPressed || kb.upArrowKey.isPressed) v += 1f;
+            if (kb.sKey.isPressed || kb.downArrowKey.isPressed) v -= 1f;
+            pan.y += v * keyScrollSpeed * dt;                   // W reveals the top of the page
+
+            if (kb.rKey.wasPressedThisFrame) ResetView();
+        }
+
+        ApplyView();
     }
 
     public void Close()
     {
         panel.SetActive(false);
+        ResetView();
         foreach (var b in disableWhileOpen) if (b != null) b.enabled = true;
     }
 }

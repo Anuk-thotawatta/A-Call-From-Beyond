@@ -803,11 +803,14 @@ MonoBehaviour:
   musicSource: {fileID: 1727088782}
   music: {fileID: 8300000, guid: 60d6f8f9c213c5d47a1f0c6a4a58292d, type: 3}
   musicVolume: 0.6
-  lineClips: []
+  lineClips:
+  - {fileID: 0}
+  - {fileID: 8300000, guid: 4ccca1ecc0110dc49ae44a49f2a32dfd, type: 3}
+  - {fileID: 0}
   lineVolume: 1
   lines:
   - You were a fisherman, out on a sea that had gone strangely quiet.
-  - Then the water began to turn.
+  - Then the water began to swirl.
   - The whirlpool that appeared out of nowhere, pulled you under.
   - 'You wake on the shore of an mysterious island. '
   - Something feels wrong about this place...

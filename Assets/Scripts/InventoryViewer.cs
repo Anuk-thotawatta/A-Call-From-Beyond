@@ -231,7 +231,7 @@ public class InventoryViewer : MonoBehaviour
         var gs = GameState.Instance;
         if (gs == null) return;
         foreach (var e in entries)
-            if (gs.Has(e.item)) owned.Add(e);
+            if (gs.Has(e.item) && !gs.IsDiskPlaced(e.item)) owned.Add(e);
     }
 
     void Browse(float x)

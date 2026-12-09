@@ -1,12 +1,21 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 
 // Plays ONLY when the Game scene is entered from the Intro scene (New Game).
 // Continue, Restart and pressing Play directly in the Game scene never trigger it.
 // Move and look are locked for the whole effect, then released.
 public class WakeUpEffect : MonoBehaviour
 {
+    [Header("Blur")]
+    public float blurFarStart = 30f;   // gaussian start distance when barely blurred
+    public float blurCurve = 0.5f;     // lower = blur lingers longer as the eyes open
+
+    Volume blurVolume;
+    VolumeProfile blurProfile;
+    DepthOfField dof;
     public float totalTime = 7f;
 
     NewMonoBehaviourScript playerInput;   // the player's InputManager script
@@ -33,14 +42,29 @@ public class WakeUpEffect : MonoBehaviour
         canvas.renderMode = RenderMode.ScreenSpaceOverlay;
         canvas.sortingOrder = 999;
 
-        overlay   = MakeImage("Overlay");
-        lidTop    = MakeImage("LidTop");
+        overlay = MakeImage("Overlay");
+        lidTop = MakeImage("LidTop");
         lidBottom = MakeImage("LidBottom");
 
-        SetOpen(0f);                 // fully closed from the very first frame
+        // Runtime blur volume
+        blurProfile = ScriptableObject.CreateInstance<VolumeProfile>();
+        dof = blurProfile.Add<DepthOfField>(true);
+        dof.mode.Override(DepthOfFieldMode.Gaussian);
+        dof.gaussianStart.Override(0f);
+        dof.gaussianEnd.Override(0.1f);
+        dof.gaussianMaxRadius.Override(1.5f);
+        dof.highQualitySampling.Override(true);
+
+        var vgo = new GameObject("WakeUpBlurVolume");
+        blurVolume = vgo.AddComponent<Volume>();
+        blurVolume.isGlobal = true;
+        blurVolume.priority = 100;
+        blurVolume.weight = 1f;
+        blurVolume.sharedProfile = blurProfile;
+
+        SetOpen(0f);
         StartCoroutine(Run());
     }
-
     Image MakeImage(string n)
     {
         var go = new GameObject(n);
@@ -70,6 +94,14 @@ public class WakeUpEffect : MonoBehaviour
         full.anchorMin = Vector2.zero; full.anchorMax = Vector2.one;
         full.offsetMin = full.offsetMax = Vector2.zero;
         overlay.color = new Color(0, 0, 0, Mathf.Clamp01(c * 0.75f)); // dim, blurry feel
+
+        if (dof != null)
+        {
+            float blur = Mathf.Pow(c, blurCurve);
+            float start = Mathf.Lerp(blurFarStart, 0f, blur);
+            dof.gaussianStart.value = start;
+            dof.gaussianEnd.value = start + 0.1f;
+        }
     }
 
     IEnumerator Run()
@@ -104,6 +136,12 @@ public class WakeUpEffect : MonoBehaviour
 
         if (playerInput != null) playerInput.UnlockControls();
 
+        Destroy(canvasObj);
+        Destroy(gameObject);
+        if (playerInput != null) playerInput.UnlockControls();
+
+        if (blurVolume != null) Destroy(blurVolume.gameObject);
+        if (blurProfile != null) Destroy(blurProfile);
         Destroy(canvasObj);
         Destroy(gameObject);
     }

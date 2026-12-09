@@ -15,6 +15,9 @@ EditorBuildSettings:
     path: Assets/Scenes/Game.unity
     guid: 884cb55c6a61f19468d439f95a4d685b
   - enabled: 1
+    path: Assets/Scenes/Outro.unity
+    guid: 9c2024d8eaa9a024fb57305e5a464ecc
+  - enabled: 1
     path: Assets/Scenes/Credits.unity
     guid: 094800194ae531641ab65277b49b2f12
   m_configObjects:
