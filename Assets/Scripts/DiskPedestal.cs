@@ -1,7 +1,6 @@
 using UnityEngine;
 using UnityEngine.Events;
 
-[RequireComponent(typeof(AudioSource))]
 public class DiskPedestal : MonoBehaviour, IInteractable
 {
     public ItemId disk = ItemId.Disk1;   // ONE disk only, never AllDisks
@@ -24,10 +23,19 @@ public class DiskPedestal : MonoBehaviour, IInteractable
 
     void Awake()
     {
-        source = GetComponent<AudioSource>();
+        var audioObject = new GameObject("PedestalAudio");
+        audioObject.transform.SetParent(transform);
+
+        var col = GetComponent<Collider>();
+        audioObject.transform.position = col != null ? col.bounds.center : transform.position;
+
+        source = audioObject.AddComponent<AudioSource>();
         source.playOnAwake = false;
         source.loop = false;
         source.spatialBlend = 1f;
+        source.minDistance = 2f;
+        source.maxDistance = 20f;
+        source.rolloffMode = AudioRolloffMode.Linear;
     }
 
     void Start()
