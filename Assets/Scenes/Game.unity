@@ -93,8 +93,8 @@ LightmapSettings:
     m_ExportTrainingData: 0
     m_TrainingDataDestination: TrainingData
     m_LightProbeSampleCountMultiplier: 4
-  m_LightingDataAsset: {fileID: 20201, guid: 0000000000000000f000000000000000, type: 0}
-  m_LightingSettings: {fileID: 4890085278179872738, guid: 629ceccc13babe84d84adb93674510da, type: 2}
+  m_LightingDataAsset: {fileID: 112000000, guid: e5e4fff510fd5924789aef089cfaef41, type: 2}
+  m_LightingSettings: {fileID: 4890085278179872738, guid: 2f662c5b17b461349b51b4576867cf17, type: 2}
 --- !u!196 &4
 NavMeshSettings:
   serializedVersion: 2
@@ -14175,7 +14175,7 @@ Transform:
   m_GameObject: {fileID: 351484348}
   serializedVersion: 2
   m_LocalRotation: {x: 0.2090646, y: -0.25268397, z: 0.056018684, w: 0.9430295}
-  m_LocalPosition: {x: 0, y: 3, z: 0}
+  m_LocalPosition: {x: -65, y: 281, z: 112}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
