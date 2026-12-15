@@ -3902,6 +3902,10 @@ PrefabInstance:
       propertyPath: m_Intensity
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 5402130305614301539, guid: af3bf87cf7847bd44aa0c62848d17d1f, type: 3}
+      propertyPath: m_Lightmapping
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 6103848167579083858, guid: af3bf87cf7847bd44aa0c62848d17d1f, type: 3}
       propertyPath: m_LocalPosition.x
       value: 365.70563
@@ -14061,6 +14065,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1126683109}
     m_Modifications:
+    - target: {fileID: 914505318393839257, guid: 1c9744bb6c766fc4e8452cedd8601371, type: 3}
+      propertyPath: m_Lightmapping
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 929580766366501956, guid: 1c9744bb6c766fc4e8452cedd8601371, type: 3}
       propertyPath: m_LocalPosition.x
       value: 148.71368
@@ -14124,6 +14132,10 @@ PrefabInstance:
     - target: {fileID: 3422865160977439585, guid: 1c9744bb6c766fc4e8452cedd8601371, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 4107028103990074401, guid: 1c9744bb6c766fc4e8452cedd8601371, type: 3}
+      propertyPath: m_Lightmapping
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 6114743399188374235, guid: 1c9744bb6c766fc4e8452cedd8601371, type: 3}
       propertyPath: m_Name
@@ -14226,7 +14238,7 @@ Light:
     serializedVersion: 2
     m_Bits: 4294967295
   m_RenderingLayerMask: 1
-  m_Lightmapping: 1
+  m_Lightmapping: 2
   m_LightShadowCasterMode: 0
   m_AreaSize: {x: 1, y: 1}
   m_BounceIntensity: 1
@@ -24333,6 +24345,10 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
+    - target: {fileID: 5402130305614301539, guid: af3bf87cf7847bd44aa0c62848d17d1f, type: 3}
+      propertyPath: m_Lightmapping
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 6103848167579083858, guid: af3bf87cf7847bd44aa0c62848d17d1f, type: 3}
       propertyPath: m_LocalPosition.x
       value: -259.984
@@ -32097,6 +32113,10 @@ PrefabInstance:
     - target: {fileID: 2283245175273990585, guid: af3bf87cf7847bd44aa0c62848d17d1f, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 5402130305614301539, guid: af3bf87cf7847bd44aa0c62848d17d1f, type: 3}
+      propertyPath: m_Lightmapping
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 6103848167579083858, guid: af3bf87cf7847bd44aa0c62848d17d1f, type: 3}
       propertyPath: m_LocalPosition.x
@@ -74575,6 +74595,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1126683109}
     m_Modifications:
+    - target: {fileID: 914505318393839257, guid: 97cb9a20b72ccd944ac8b83159fee31e, type: 3}
+      propertyPath: m_Lightmapping
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 929580766366501956, guid: 97cb9a20b72ccd944ac8b83159fee31e, type: 3}
       propertyPath: m_LocalPosition.x
       value: 234.53
@@ -74618,6 +74642,10 @@ PrefabInstance:
     - target: {fileID: 1544842686136177423, guid: 97cb9a20b72ccd944ac8b83159fee31e, type: 3}
       propertyPath: m_Enabled
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4107028103990074401, guid: 97cb9a20b72ccd944ac8b83159fee31e, type: 3}
+      propertyPath: m_Lightmapping
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 5675223749264458678, guid: 97cb9a20b72ccd944ac8b83159fee31e, type: 3}
       propertyPath: gate
@@ -83106,6 +83134,10 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
+    - target: {fileID: 5402130305614301539, guid: af3bf87cf7847bd44aa0c62848d17d1f, type: 3}
+      propertyPath: m_Lightmapping
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 6103848167579083858, guid: af3bf87cf7847bd44aa0c62848d17d1f, type: 3}
       propertyPath: m_LocalPosition.x
       value: -256.479
@@ -88881,6 +88913,10 @@ PrefabInstance:
     - target: {fileID: 2283245175273990585, guid: af3bf87cf7847bd44aa0c62848d17d1f, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 5402130305614301539, guid: af3bf87cf7847bd44aa0c62848d17d1f, type: 3}
+      propertyPath: m_Lightmapping
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 6103848167579083858, guid: af3bf87cf7847bd44aa0c62848d17d1f, type: 3}
       propertyPath: m_LocalPosition.x
@@ -127509,6 +127545,10 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
+    - target: {fileID: 5402130305614301539, guid: af3bf87cf7847bd44aa0c62848d17d1f, type: 3}
+      propertyPath: m_Lightmapping
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 6103848167579083858, guid: af3bf87cf7847bd44aa0c62848d17d1f, type: 3}
       propertyPath: m_LocalPosition.x
       value: -210.76938
@@ -137400,6 +137440,10 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
+    - target: {fileID: 5402130305614301539, guid: af3bf87cf7847bd44aa0c62848d17d1f, type: 3}
+      propertyPath: m_Lightmapping
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 6103848167579083858, guid: af3bf87cf7847bd44aa0c62848d17d1f, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.10000002
@@ -140736,6 +140780,10 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
+    - target: {fileID: 5402130305614301539, guid: af3bf87cf7847bd44aa0c62848d17d1f, type: 3}
+      propertyPath: m_Lightmapping
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 6103848167579083858, guid: af3bf87cf7847bd44aa0c62848d17d1f, type: 3}
       propertyPath: m_LocalPosition.x
       value: -250.981
@@ -141762,7 +141810,7 @@ Light:
     serializedVersion: 2
     m_Bits: 4294967295
   m_RenderingLayerMask: 1
-  m_Lightmapping: 2
+  m_Lightmapping: 4
   m_LightShadowCasterMode: 0
   m_AreaSize: {x: 1, y: 1}
   m_BounceIntensity: 1
@@ -146438,6 +146486,10 @@ PrefabInstance:
     - target: {fileID: 2283245175273990585, guid: af3bf87cf7847bd44aa0c62848d17d1f, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 5402130305614301539, guid: af3bf87cf7847bd44aa0c62848d17d1f, type: 3}
+      propertyPath: m_Lightmapping
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 6103848167579083858, guid: af3bf87cf7847bd44aa0c62848d17d1f, type: 3}
       propertyPath: m_LocalPosition.x
@@ -155257,6 +155309,10 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
+    - target: {fileID: 5402130305614301539, guid: af3bf87cf7847bd44aa0c62848d17d1f, type: 3}
+      propertyPath: m_Lightmapping
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 6103848167579083858, guid: af3bf87cf7847bd44aa0c62848d17d1f, type: 3}
       propertyPath: m_LocalPosition.x
       value: 180.12457
@@ -159515,6 +159571,10 @@ PrefabInstance:
     - target: {fileID: 2283245175273990585, guid: af3bf87cf7847bd44aa0c62848d17d1f, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 5402130305614301539, guid: af3bf87cf7847bd44aa0c62848d17d1f, type: 3}
+      propertyPath: m_Lightmapping
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 6103848167579083858, guid: af3bf87cf7847bd44aa0c62848d17d1f, type: 3}
       propertyPath: m_LocalPosition.x
@@ -170452,6 +170512,10 @@ PrefabInstance:
     - target: {fileID: 5402130305614301539, guid: af3bf87cf7847bd44aa0c62848d17d1f, type: 3}
       propertyPath: m_Intensity
       value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5402130305614301539, guid: af3bf87cf7847bd44aa0c62848d17d1f, type: 3}
+      propertyPath: m_Lightmapping
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 6103848167579083858, guid: af3bf87cf7847bd44aa0c62848d17d1f, type: 3}
       propertyPath: m_LocalPosition.x
@@ -239416,6 +239480,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5166063751832323371, guid: 1bdfd785dbcefef468b4f92bdfe1810c, type: 3}
+      propertyPath: m_Lightmapping
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 5715026675042799164, guid: 1bdfd785dbcefef468b4f92bdfe1810c, type: 3}
       propertyPath: m_Name
       value: lamp2
@@ -239543,6 +239611,10 @@ PrefabInstance:
     - target: {fileID: 2283245175273990585, guid: af3bf87cf7847bd44aa0c62848d17d1f, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 5402130305614301539, guid: af3bf87cf7847bd44aa0c62848d17d1f, type: 3}
+      propertyPath: m_Lightmapping
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 6103848167579083858, guid: af3bf87cf7847bd44aa0c62848d17d1f, type: 3}
       propertyPath: m_LocalPosition.x
@@ -241552,6 +241624,10 @@ PrefabInstance:
     - target: {fileID: 2283245175273990585, guid: af3bf87cf7847bd44aa0c62848d17d1f, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 5402130305614301539, guid: af3bf87cf7847bd44aa0c62848d17d1f, type: 3}
+      propertyPath: m_Lightmapping
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 6103848167579083858, guid: af3bf87cf7847bd44aa0c62848d17d1f, type: 3}
       propertyPath: m_LocalPosition.x
@@ -263876,6 +263952,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5166063751832323371, guid: 1bdfd785dbcefef468b4f92bdfe1810c, type: 3}
+      propertyPath: m_Lightmapping
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 5715026675042799164, guid: 1bdfd785dbcefef468b4f92bdfe1810c, type: 3}
       propertyPath: m_Name
       value: lamp2 (1)
@@ -272065,6 +272145,10 @@ PrefabInstance:
     - target: {fileID: 2283245175273990585, guid: af3bf87cf7847bd44aa0c62848d17d1f, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 5402130305614301539, guid: af3bf87cf7847bd44aa0c62848d17d1f, type: 3}
+      propertyPath: m_Lightmapping
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 6103848167579083858, guid: af3bf87cf7847bd44aa0c62848d17d1f, type: 3}
       propertyPath: m_LocalPosition.x
@@ -287873,6 +287957,10 @@ PrefabInstance:
     - target: {fileID: 2283245175273990585, guid: af3bf87cf7847bd44aa0c62848d17d1f, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 5402130305614301539, guid: af3bf87cf7847bd44aa0c62848d17d1f, type: 3}
+      propertyPath: m_Lightmapping
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 6103848167579083858, guid: af3bf87cf7847bd44aa0c62848d17d1f, type: 3}
       propertyPath: m_LocalPosition.x
@@ -324074,6 +324162,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1126683109}
     m_Modifications:
+    - target: {fileID: 914505318393839257, guid: 97cb9a20b72ccd944ac8b83159fee31e, type: 3}
+      propertyPath: m_Lightmapping
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 929580766366501956, guid: 97cb9a20b72ccd944ac8b83159fee31e, type: 3}
       propertyPath: m_LocalPosition.x
       value: 270.6137
@@ -324113,6 +324205,10 @@ PrefabInstance:
     - target: {fileID: 929580766366501956, guid: 97cb9a20b72ccd944ac8b83159fee31e, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4107028103990074401, guid: 97cb9a20b72ccd944ac8b83159fee31e, type: 3}
+      propertyPath: m_Lightmapping
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 6114743399188374235, guid: 97cb9a20b72ccd944ac8b83159fee31e, type: 3}
       propertyPath: m_Name
